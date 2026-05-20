@@ -1,26 +1,307 @@
 @import "tailwindcss";
 
+@theme {
+  /* Surfaces */
+  --color-surface: #F7F9FC;
+  --color-surface-dim: #CDD8E8;
+  --color-surface-bright: #FFFFFF;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #EEF3FA;
+  --color-surface-container: #E4EDF7;
+  --color-surface-container-high: #D8E6F2;
+  --color-surface-container-highest: #CCE0EE;
+
+  /* On-Surface */
+  --color-on-surface: #0E1B26;
+  --color-on-surface-variant: #3A4A55;
+  --color-inverse-surface: #1E2D3A;
+  --color-inverse-on-surface: #E8F2FF;
+
+  /* Outlines */
+  --color-outline: #6A7D8A;
+  --color-outline-variant: #B8C9D4;
+
+  /* Primary Deep Teal */
+  --color-primary: #0B6E8B;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #1389AA;
+  --color-on-primary-container: #F0FAFF;
+  --color-inverse-primary: #62CFEC;
+  --color-surface-tint: #0B6E8B;
+
+  /* Primary Fixed */
+  --color-primary-fixed: #B3E8F8;
+  --color-primary-fixed-dim: #62CFEC;
+  --color-on-primary-fixed: #001B24;
+  --color-on-primary-fixed-variant: #004F66;
+
+  /* Secondary Muted Slate */
+  --color-secondary: #4A6470;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #CBE4EC;
+  --color-on-secondary-container: #506870;
+  --color-secondary-fixed: #CBE4EC;
+  --color-secondary-fixed-dim: #AECDD6;
+  --color-on-secondary-fixed: #0A1E24;
+  --color-on-secondary-fixed-variant: #2E4A52;
+
+  /* Accent Warm Amber */
+  --color-accent: #E07B1A;
+  --color-on-accent: #FFFFFF;
+  --color-accent-container: #FFF0DC;
+  --color-on-accent-container: #7A3C00;
+
+  /* Semantic */
+  --color-error: #C0281F;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFE4E1;
+  --color-on-error-container: #7B0A00;
+
+  --color-success: #1A7A4A;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #C8F2DC;
+  --color-on-success-container: #003D20;
+
+  /* Background */
+  --color-background: #F7F9FC;
+  --color-on-background: #0E1B26;
+  --color-surface-variant: #D2E4EF;
+
+  /* Fonts */
+  --font-serif: var(--font-dm-serif), serif;
+  --font-sans: var(--font-manrope), sans-serif;
+  --font-body-md: var(--font-manrope), sans-serif;
+
+  /* Rounded */
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.25rem;
+  --radius-default: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 2rem;
+
+  /* Spacing */
+  --spacing-container-max: 1280px;
+  --spacing-gutter: 24px;
+  --spacing-margin-desktop: 72px;
+  --spacing-margin-mobile: 20px;
+  --spacing-stack-xl: 120px;
+  --spacing-stack-lg: 80px;
+  --spacing-stack-md: 48px;
+  --spacing-stack-sm: 24px;
+  --spacing-stack-xs: 12px;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #F7F9FC;
+  --foreground: #0E1B26;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-manrope), sans-serif;
+}
+
+/* Custom Typography Utilities based on DESIGN.md */
+.font-display-xl {
+  font-family: var(--font-dm-serif), serif;
+  font-size: 52px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.text-display-xl {
+  font-family: var(--font-dm-serif), serif;
+  font-size: 52px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+@media (max-width: 768px) {
+  .font-display-xl, .text-display-xl {
+    font-size: 36px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+}
+
+.font-display-xl-mobile {
+  font-family: var(--font-dm-serif), serif;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.text-display-xl-mobile {
+  font-family: var(--font-dm-serif), serif;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.font-display-lg {
+  font-family: var(--font-dm-serif), serif;
+  font-size: 42px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.text-display-lg {
+  font-family: var(--font-dm-serif), serif;
+  font-size: 42px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.font-headline-lg {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.text-headline-lg {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.font-headline-md {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+}
+
+.text-headline-md {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+}
+
+.font-headline-sm {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.text-headline-sm {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.font-body-lg {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.text-body-lg {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.font-body-md {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.text-body-md {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.font-label-lg {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+.text-label-lg {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+.font-label-md {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+
+.text-label-md {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+
+.font-label-sm {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}
+
+.text-label-sm {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}
+
+/* Custom styles from HTML files */
+.glass-card {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(11, 110, 139, 0.12);
+}
+
+.bg-apollo-light {
+  background-color: #EEF3FA; /* Replaced with surface-container-low from DESIGN.md */
+}
+
+/* Elevation Levels using shadow tints */
+.shadow-level-1 {
+  box-shadow: 0px 2px 12px rgba(11, 110, 139, 0.06);
+}
+
+.shadow-level-2 {
+  box-shadow: 0px 6px 24px rgba(11, 110, 139, 0.10);
+}
+
+.shadow-level-3 {
+  box-shadow: 0px 12px 40px rgba(11, 110, 139, 0.14);
 }
